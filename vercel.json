@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "env": {
+    "APP_ENV": "local",
+    "STORAGE_DRIVER": "memory",
+    "BITEPASS_MOCK_MODE": "true",
+    "NEXT_PUBLIC_DEMO_MODE": "true"
+  },
+  "functions": {
+    "app/api/events/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/v1/events/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}

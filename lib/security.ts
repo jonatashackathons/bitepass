@@ -156,12 +156,19 @@ export function assertSameOrigin(req: Request): void {
     reqHost = env.NEXT_PUBLIC_BASE_URL;
   }
 
-  const allowedOrigins = new Set([
-    env.NEXT_PUBLIC_BASE_URL,
-    reqHost,
-    'http://localhost:3000',
-    'http://127.0.0.1:3000',
-  ]);
+  const forwardedHost = req.headers.get('x-forwarded-host') ?? req.headers.get('host');
+  const forwardedProto = req.headers.get('x-forwarded-proto') ?? 'https';
+  const forwardedOrigin = forwardedHost ? `${forwardedProto}://${forwardedHost}` : '';
+
+  const allowedOrigins = new Set(
+    [
+      env.NEXT_PUBLIC_BASE_URL,
+      reqHost,
+      forwardedOrigin,
+      'http://localhost:3000',
+      'http://127.0.0.1:3000',
+    ].filter(Boolean)
+  );
 
   if (!allowedOrigins.has(origin)) {
     throw new ForbiddenError(`Cross-origin request from '${origin}' rejected by CSRF guard.`);

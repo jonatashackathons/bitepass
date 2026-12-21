@@ -48,7 +48,7 @@ const baseEnvSchema = z.object({
   MERCHANT_KDS_TOKEN: z.string().trim().default('dev-merchant-kds-token'),
   SANDBOX_ADMIN_TOKEN: z.string().trim().default('dev-sandbox-admin-token'),
   GEOFENCE_HMAC_SECRET: z.string().trim().default('dev-geofence-ble-hmac-secret'),
-  NEXT_PUBLIC_BASE_URL: z.string().trim().default('http://localhost:3000'),
+  NEXT_PUBLIC_BASE_URL: z.string().trim().optional(),
 
   DATABASE_URL: z.string().trim().optional(),
   DIRECT_URL: z.string().trim().optional(),
@@ -57,7 +57,8 @@ const baseEnvSchema = z.object({
   BITEPASS_REDIS_PORT: z.string().trim().default('63799'),
 });
 
-export interface ValidatedEnv extends z.infer<typeof baseEnvSchema> {
+export interface ValidatedEnv extends Omit<z.infer<typeof baseEnvSchema>, 'NEXT_PUBLIC_BASE_URL'> {
+  NEXT_PUBLIC_BASE_URL: string;
   isProductionTier: boolean;
   isDemoAllowed: boolean;
   isMockPayPal: boolean;
@@ -168,8 +169,18 @@ export function parseRuntimeEnv(
     val.BITEPASS_MOCK_MODE !== 'false' &&
     (!cleanGeminiKey || val.BITEPASS_MOCK_MODE === 'true');
 
+  const vercelHost = (
+    rawEnv.VERCEL_PROJECT_PRODUCTION_URL ||
+    rawEnv.VERCEL_URL ||
+    ''
+  ).trim();
+  const resolvedBaseUrl =
+    val.NEXT_PUBLIC_BASE_URL ||
+    (vercelHost ? `https://${vercelHost.replace(/^https?:\/\//, '')}` : 'http://localhost:3000');
+
   return {
     ...val,
+    NEXT_PUBLIC_BASE_URL: resolvedBaseUrl,
     PAYPAL_CLIENT_ID: cleanPayPalId,
     PAYPAL_CLIENT_SECRET: cleanPayPalSecret,
     GEMINI_API_KEY: cleanGeminiKey,
