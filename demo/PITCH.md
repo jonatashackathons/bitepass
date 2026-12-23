@@ -3,7 +3,7 @@
 > **Product:** BitePass — Autonomous Proactive Culinary Concierge  
 > **Sponsor Tracks:** PayPal AI Agent Track &middot; AG Grid Observability Track  
 > **Model Target:** Google Gemini 4 Argon (`@google/genai`)  
-> **Demo Assets:** [Slow-Motion Demo Video](bitepass_demo_slowmo.mp4) &middot; [Marketing Thumbnail](thumbnail.png) &middot; [App Screen](thumbnail_app_best.png) &middot; [Captivating Icon](icon.png)
+> **Demo Assets:** [Slow-Motion Demo Video](bitepass_demo_slowmo.mp4) &middot; [Marketing Thumbnail](video_thumbnail_yc.png) &middot; [App Screen](thumbnail_app_best.png) &middot; [Captivating Icon](icon.png)
 
 ---
 

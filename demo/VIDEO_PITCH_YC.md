@@ -81,7 +81,7 @@ Next.js 15 (App Router) · React 19 · TypeScript 5.7 · Tailwind CSS 3.4 · Goo
 
 ## 🖼️ 4. Master YC Video Thumbnail
 
-* **File:** [`demo/video_thumbnail_yc.png`](video_thumbnail_yc.png) &middot; [`demo/thumbnail.png`](thumbnail.png) (1920×1080)
+* **File:** [`demo/video_thumbnail_yc.png`](video_thumbnail_yc.png) (1920×1080)
 * **Design Strategy:**
   * **Giant High-Contrast Headline:** *"Zero Lines. Zero Menus. The Culinary Fast Pass."* set in modern display geometric sans (`900` weight).
   * **Eye-Catching YC Pill:** `● YC INVESTOR PITCH · 35S WALKTHROUGH`.

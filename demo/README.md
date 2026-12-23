@@ -57,7 +57,7 @@ The demo video is recorded in slow-motion pacing with clear on-screen chyrons pr
 
 ## 🖼️ Visual Assets & Captivating Branding
 
-* **Master Marketing Thumbnail (1920x1080):** [`thumbnail.png`](thumbnail.png) — Features 3D-angled iPhone hardware mockups, ambient indigo/emerald lighting, sponsor badges, and key metrics.
+* **Master Marketing Thumbnail (1920x1080):** [`video_thumbnail_yc.png`](video_thumbnail_yc.png) — Features 3D-angled iPhone hardware mockups, ambient indigo/emerald lighting, sponsor badges, and key metrics.
 * **Best In-App Screenshot:** [`thumbnail_app_best.png`](thumbnail_app_best.png) — The hero culinary card with real-time AI reasoning badge, side customization chips, and 1-tap PayPal Escrow button.
 * **Captivating Brand Icon (1024x1024):** [`icon.png`](icon.png) &middot; [`icon.svg`](icon.svg) — Deep carbon squircle with glowing culinary lightning crest, PayPal escrow vault shield, and emerald proximity pulse.
 
